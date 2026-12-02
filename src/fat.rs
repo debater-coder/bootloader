@@ -46,7 +46,9 @@ pub fn create_fat_filesystem(
     }
 
     // format the file system and open it
-    let format_options = fatfs::FormatVolumeOptions::new().volume_label(label);
+    let format_options = fatfs::FormatVolumeOptions::new()
+        .volume_label(label)
+        .fat_type(fatfs::FatType::Fat32);
     fatfs::format_volume(&fat_file, format_options).context("Failed to format FAT file")?;
     let filesystem = fatfs::FileSystem::new(&fat_file, fatfs::FsOptions::new())
         .context("Failed to open FAT file system of UEFI FAT file")?;
